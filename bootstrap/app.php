@@ -10,7 +10,12 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-        ->withMiddleware(function (Middleware $middleware) {
+    ->withMiddleware(function (Middleware $middleware) {
+
+        // Tells Laravel to trust Render's proxy headers (X-Forwarded-*),
+        // so it correctly detects HTTPS, client IP, and host — fixing
+        // session/CSRF issues (419 errors) when running behind a proxy.
+        $middleware->trustProxies(at: '*');
 
         // Registers our custom "admin" middleware alias so it
         // can be used in routes as: Route::middleware('admin')
