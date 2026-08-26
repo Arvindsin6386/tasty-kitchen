@@ -35,4 +35,4 @@ EXPOSE 10000
 
 # On container start: run pending migrations, cache config,
 # then start Laravel's built-in server on the assigned port.
-CMD php artisan migrate --force && php artisan config:cache && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
+CMD php artisan migrate --force && php artisan db:seed --class=AdminSeeder --force && php artisan config:cache && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
